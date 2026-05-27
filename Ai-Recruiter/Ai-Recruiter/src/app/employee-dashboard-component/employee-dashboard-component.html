@@ -1,0 +1,371 @@
+<div class="dashboard-container">
+
+  <!-- HEADER -->
+
+  <div class="dashboard-header">
+
+    <div>
+
+      <h1>
+        Employee Dashboard
+      </h1>
+
+      <p>
+        Welcome back,
+        {{ employeeName }}
+      </p>
+
+    </div>
+
+    <div class="profile-section">
+
+      <div class="profile-avatar">
+
+        {{
+        employeeName.charAt(0)
+        }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats-grid">
+
+    <!-- ATTENDANCE -->
+
+    <div class="stat-card">
+
+      <h3>
+        Attendance
+      </h3>
+
+      <p>
+        {{ attendanceDays }} Days
+      </p>
+
+    </div>
+
+    <!-- LEAVES -->
+
+    <div class="stat-card">
+
+      <h3>
+        Leaves Left
+      </h3>
+
+      <p>
+        {{ leaveBalance }}
+      </p>
+
+    </div>
+
+    <!-- ASSETS -->
+
+    <div class="stat-card">
+
+      <h3>
+        Assigned Assets
+      </h3>
+
+      <p>
+        {{ employeeAssets.length }}
+      </p>
+
+    </div>
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="stat-card">
+
+      <h3>
+        Notifications
+      </h3>
+
+      <p>
+        3
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN GRID -->
+
+  <div class="dashboard-grid">
+
+    <!-- ASSETS -->
+
+    <!-- ASSETS -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+
+        <h2>
+          My Assets
+        </h2>
+
+      </div>
+
+      <div class="asset-list">
+
+        <div class="asset-item" *ngFor="
+        let asset of employeeAssets
+      ">
+
+          <div>
+
+            <h4>
+
+              {{ asset.brand }}
+
+              {{ asset.assetName }}
+
+            </h4>
+
+            <p>
+
+              Serial:
+              {{ asset.serialNumber }}
+
+            </p>
+
+          </div>
+
+          <span class="assigned-status">
+
+            {{ asset.status }}
+
+          </span>
+
+        </div>
+
+        <!-- EMPTY -->
+
+        <div *ngIf="
+        employeeAssets.length === 0
+      " class="empty-assets">
+
+          No assets assigned
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+
+        <h2>
+          Announcements
+        </h2>
+
+      </div>
+
+      <div class="announcement-list">
+
+        <div class="announcement-item">
+
+          <h4>
+            Office Holiday
+          </h4>
+
+          <p>
+            Friday office will remain closed.
+          </p>
+
+        </div>
+
+        <div class="announcement-item">
+
+          <h4>
+            Team Meeting
+          </h4>
+
+          <p>
+            Engineering sync at 4 PM.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ATTENDANCE -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+
+        <h2>
+          Attendance
+        </h2>
+
+      </div>
+
+      <!-- TODAY STATUS -->
+
+      <div class="attendance-status" *ngIf="todayAttendance">
+
+        <!-- CHECK IN -->
+
+        <div class="attendance-row">
+
+          <span>
+            Check In
+          </span>
+
+          <strong>
+
+            {{
+
+            todayAttendance.checkInTime
+            | date:'shortTime'
+            }}
+
+          </strong>
+
+        </div>
+
+        <!-- CHECK OUT -->
+
+        <div class="attendance-row" *ngIf="
+            todayAttendance?.checkOutTime
+          ">
+
+          <span>
+            Check Out
+          </span>
+
+          <strong>
+
+            {{
+
+            todayAttendance.checkOutTime
+            | date:'shortTime'
+            }}
+
+          </strong>
+
+        </div>
+
+        <!-- WORKING HOURS -->
+
+        <div class="attendance-row" *ngIf="
+            todayAttendance?.workingHours
+          ">
+
+          <span>
+            Working Hours
+          </span>
+
+          <strong>
+
+            {{
+
+            todayAttendance.workingHours
+            | number:'1.1-1'
+            }} hrs
+
+          </strong>
+
+        </div>
+
+      </div>
+
+      <!-- BUTTONS -->
+
+      <div class="attendance-section">
+
+        <!-- CHECK IN -->
+
+        <button class="checkin-btn" (click)="checkIn()" [disabled]="
+            checkingIn ||
+            todayAttendance
+          ">
+
+          {{
+
+          checkingIn
+          ? 'Checking In...'
+          : todayAttendance
+          ? 'Checked In'
+          : 'Check In'
+          }}
+
+        </button>
+
+        <!-- CHECK OUT -->
+
+        <button class="checkout-btn" (click)="checkOut()" [disabled]="
+
+    checkingOut ||
+
+    !todayAttendance ||
+
+    todayAttendance?.checkOutTime !== null
+  ">
+
+          {{
+
+          checkingOut
+          ? 'Checking Out...'
+          : todayAttendance?.checkOutTime
+          ? 'Checked Out'
+          : 'Check Out'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+
+        <h2>
+          Recent Activity
+        </h2>
+
+      </div>
+
+      <div class="activity-list">
+
+        <div class="activity-item">
+
+          Logged in successfully
+
+        </div>
+
+        <div class="activity-item">
+
+          Asset assigned
+
+        </div>
+
+        <div class="activity-item">
+
+          Password updated
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

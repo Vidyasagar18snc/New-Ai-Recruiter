@@ -1,0 +1,378 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Page Wrapper ── */
+.page-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #f0f4ff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.page-wrap--success {
+  background: linear-gradient(160deg, #f0f4ff 0%, #e8f5ee 100%);
+}
+
+/* ── Slot Selection Card ── */
+.card {
+  width: 100%;
+  max-width: 580px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 24px -4px rgba(37,99,235,0.10);
+  border: 1px solid #e8edf5;
+}
+
+.card__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.card__header {
+  margin-bottom: 2rem;
+}
+
+.card__header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.card__header p {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* ── Status Bars ── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.status-bar--loading {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.status-bar--error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+/* ── Spinner ── */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner--white {
+  border-color: rgba(255,255,255,0.5);
+  border-top-color: transparent;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Slot Grid ── */
+.slot-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.75rem;
+}
+
+.slot-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+  text-align: left;
+  width: 100%;
+}
+
+.slot-btn:hover {
+  border-color: #93c5fd;
+  background: #f0f6ff;
+  transform: translateY(-1px);
+}
+
+.slot-btn--selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.slot-btn__icon {
+  color: #9ca3af;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.slot-btn--selected .slot-btn__icon { color: #2563eb; }
+
+.slot-btn__label {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.slot-btn--selected .slot-btn__label { color: #1d4ed8; font-weight: 600; }
+
+.slot-btn__check {
+  color: transparent;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.18s;
+}
+
+.slot-btn--selected .slot-btn__check { color: #2563eb; }
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #9ca3af;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state p { font-size: 1rem; font-weight: 500; color: #6b7280; }
+.empty-state span { font-size: 0.85rem; }
+
+/* ── Confirm Button ── */
+.confirm-btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #d1d5db;
+  color: #9ca3af;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.confirm-btn--ready {
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 14px -2px rgba(37,99,235,0.40);
+}
+
+.confirm-btn--ready:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -2px rgba(37,99,235,0.45);
+}
+
+.confirm-btn--ready:active { transform: translateY(0); }
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ═══════════════════════════════
+   SUCCESS CARD
+═══════════════════════════════ */
+.success-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 24px -4px rgba(22,163,74,0.12);
+  border: 1px solid #d1fae5;
+  text-align: center;
+  animation: cardIn 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Checkmark animation */
+.success-card__anim {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.75rem;
+}
+
+.checkmark-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: ringIn 0.4s ease both;
+}
+
+@keyframes ringIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.checkmark-icon {
+  position: absolute;
+  inset: 0;
+  width: 80px;
+  height: 80px;
+}
+
+.checkmark-path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.4s 0.3s ease forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.success-card h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.success-sub {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 1.75rem;
+}
+
+/* ── Confirmed Slot Box ── */
+.confirmed-slot-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.confirmed-slot-box__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #16a34a;
+  margin-bottom: 4px;
+}
+
+.confirmed-slot-box__value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #166534;
+}
+
+/* ── Next Steps ── */
+.success-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.success-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.success-step__num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+/* ── Exit Button ── */
+.exit-btn {
+  padding: 0.8rem 2.5rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  background: transparent;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.exit-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .card, .success-card { padding: 1.75rem 1.25rem; }
+  .card__header h1 { font-size: 1.3rem; }
+}

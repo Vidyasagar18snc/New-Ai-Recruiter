@@ -1,0 +1,84 @@
+.email-page {
+  padding: 0;
+  background: #0b0f1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.topbar-left h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 3px;
+}
+
+.compose-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.compose-btn:hover { background: #4f46e5; }
+
+.tab-bar {
+  display: flex;
+  gap: 0;
+  padding: 0 28px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: #64748b;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.tab:hover { color: #cbd5e1; }
+.tab.active { color: #6366f1; border-bottom-color: #6366f1; }
+
+.badge {
+  background: rgba(99,102,241,0.2);
+  color: #a5b4fc;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.tab-content {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+}

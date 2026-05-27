@@ -1,0 +1,35 @@
+<div class="stats-row">
+  <div class="stat-card" *ngFor="let s of stats">
+    <div class="stat-label">{{ s.label }}</div>
+    <div class="stat-value">{{ s.value }}</div>
+    <div class="stat-delta" [class.up]="s.up" [class.down]="!s.up">{{ s.delta }}</div>
+  </div>
+</div>
+
+<div class="inbox-list">
+  <div class="email-row"
+       *ngFor="let email of emails"
+       [class.unread]="email.unread"
+       (click)="markRead(email)">
+
+    <div class="avatar" [ngClass]="'av-' + email.avatarColor">
+      {{ email.candidateInitials }}
+    </div>
+
+    <div class="email-meta">
+      <div class="meta-top">
+        <span class="candidate-name">{{ email.candidateName }}</span>
+        <span class="type-badge" [ngClass]="'badge-' + email.type">
+          {{ badgeLabel(email.type) }}
+        </span>
+      </div>
+      <div class="subject">{{ email.subject }}</div>
+      <div class="preview">{{ email.preview }}</div>
+    </div>
+
+    <div class="email-right">
+      <span class="time">{{ email.time }}</span>
+      <span class="unread-dot" *ngIf="email.unread"></span>
+    </div>
+  </div>
+</div>

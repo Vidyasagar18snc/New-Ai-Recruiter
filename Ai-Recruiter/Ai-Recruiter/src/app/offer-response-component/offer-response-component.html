@@ -1,0 +1,180 @@
+<!-- offer-response-component.html -->
+
+<div class="offer-container">
+
+  <!-- LOADING -->
+
+  <div
+    *ngIf="loading"
+    class="loading-section"
+  >
+
+    <div class="spinner"></div>
+
+    <p>
+      Loading Offer Letter...
+    </p>
+
+  </div>
+
+  <!-- OFFER CONTENT -->
+
+  <div
+    *ngIf="offer && !loading"
+    class="offer-card"
+  >
+
+    <!-- HEADER -->
+
+    <div class="header-section">
+
+      <h1>
+        Offer Letter
+      </h1>
+
+      <p>
+        Welcome {{ offer.name }}
+      </p>
+
+    </div>
+
+    <!-- DETAILS -->
+
+    <div class="details-section">
+
+      <div class="detail-item">
+
+        <span class="label">
+          Role
+        </span>
+
+        <span class="value">
+          {{ offer.role }}
+        </span>
+
+      </div>
+
+      <div class="detail-item">
+
+        <span class="label">
+          Department
+        </span>
+
+        <span class="value">
+          {{ offer.department }}
+        </span>
+
+      </div>
+
+      <div class="detail-item">
+
+        <span class="label">
+          Salary
+        </span>
+
+        <span class="value">
+          ₹ {{ offer.salary }}
+        </span>
+
+      </div>
+
+      <div class="detail-item">
+
+        <span class="label">
+          Joining Date
+        </span>
+
+        <span class="value">
+          {{ offer.joiningDate }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- PDF -->
+
+    <div class="pdf-container">
+
+      <iframe
+        [src]="pdfUrl"
+        width="100%"
+        height="700px"
+      >
+      </iframe>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="action-section">
+
+      <button
+        class="accept-btn"
+        (click)="respondOffer('accept')"
+      >
+        Accept Offer
+      </button>
+
+      <button
+        class="reject-btn"
+        (click)="respondOffer('reject')"
+      >
+        Reject Offer
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- POPUP -->
+
+  <div
+    class="popup-overlay"
+    *ngIf="showPopup"
+  >
+
+    <div class="popup-card">
+
+      <div
+        class="success-icon"
+        [ngClass]="{
+          'reject-icon':
+          popupTitle === 'Offer Rejected'
+        }"
+      >
+
+        <span
+          *ngIf="popupTitle === 'Offer Accepted'"
+        >
+          ✓
+        </span>
+
+        <span
+          *ngIf="popupTitle === 'Offer Rejected'"
+        >
+          ✕
+        </span>
+
+      </div>
+
+      <h2>
+        {{ popupTitle }}
+      </h2>
+
+      <p>
+        {{ popupMessage }}
+      </p>
+
+      <button
+        class="popup-btn"
+        (click)="closePopup()"
+      >
+        OK
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

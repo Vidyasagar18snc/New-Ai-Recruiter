@@ -1,0 +1,379 @@
+/* employee-login.component.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+
+:host {
+  font-family: 'Sora', sans-serif;
+}
+
+/* ─── WRAPPER ─────────────────────────────── */
+.login-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4ff;
+  overflow: hidden;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ─── BACKGROUND BLOBS ────────────────────── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 500px; height: 500px;
+  background: #3b82f6;
+  top: -120px; left: -120px;
+}
+.blob-2 {
+  width: 420px; height: 420px;
+  background: #818cf8;
+  bottom: -100px; right: -80px;
+}
+
+/* ─── CARD ────────────────────────────────── */
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.04),
+    0 20px 60px rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(255,255,255,0.8);
+  animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  overflow: hidden;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── PANEL ───────────────────────────────── */
+.panel {
+  padding: 44px 44px 40px;
+  animation: panelIn 0.4s ease both;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── BRAND ───────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.brand-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #2563eb, #818cf8);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+}
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+/* ─── PANEL HEADER ────────────────────────── */
+.panel-header {
+  margin-bottom: 28px;
+}
+.panel-header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+}
+.panel-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ─── FORM BODY ───────────────────────────── */
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── FIELD ───────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.2px;
+}
+
+/* ─── INPUT WRAP ──────────────────────────── */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field-icon {
+  position: absolute;
+  left: 14px;
+  width: 17px; height: 17px;
+  color: #94a3b8;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.input-wrap input {
+  width: 100%;
+  height: 52px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0 44px 0 42px;
+  font-size: 15px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 400;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+.input-wrap input::placeholder {
+  color: #bdc8d8;
+}
+.input-wrap input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+.field.has-error .input-wrap input {
+  border-color: #ef4444;
+  background: #fff8f8;
+}
+.field.has-error .input-wrap input:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+/* ─── EYE BUTTON ──────────────────────────── */
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #94a3b8;
+  display: flex; align-items: center;
+  transition: color 0.2s;
+  border-radius: 6px;
+}
+.eye-btn:hover { color: #475569; }
+.eye-btn svg {
+  width: 17px; height: 17px;
+}
+
+/* ─── ERROR / SUCCESS MESSAGES ────────────── */
+.error-msg {
+  font-size: 12px;
+  font-weight: 500;
+  color: #ef4444;
+  padding-left: 2px;
+}
+.server-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b91c1c;
+}
+.server-error svg {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+}
+.success-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #15803d;
+}
+.success-msg svg {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+}
+
+/* ─── PRIMARY BUTTON ──────────────────────── */
+.primary-btn {
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  letter-spacing: 0.2px;
+}
+.primary-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+.primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── SPINNER ─────────────────────────────── */
+.spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── BACK LINK ───────────────────────────── */
+.back-link {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-align: center;
+  transition: color 0.2s;
+  letter-spacing: 0.1px;
+}
+.back-link:hover:not(:disabled) {
+  color: #2563eb;
+}
+.back-link:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── RESET PANEL SPECIFICS ───────────────── */
+.reset-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.reset-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: #2563eb;
+}
+
+.reset-email-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 4px;
+  align-self: flex-start;
+}
+.reset-email-badge svg {
+  width: 14px; height: 14px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* ─── PASSWORD STRENGTH ───────────────────── */
+.strength-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.strength-track {
+  flex: 1;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.strength-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease, background 0.3s;
+}
+.strength-fill.strength-weak    { background: #ef4444; }
+.strength-fill.strength-fair    { background: #f59e0b; }
+.strength-fill.strength-good    { background: #3b82f6; }
+.strength-fill.strength-strong  { background: #10b981; }
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 46px;
+  text-align: right;
+}
+.strength-label.strength-weak   { color: #ef4444; }
+.strength-label.strength-fair   { color: #f59e0b; }
+.strength-label.strength-good   { color: #3b82f6; }
+.strength-label.strength-strong { color: #10b981; }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 520px) {
+  .panel { padding: 32px 24px 28px; }
+  .panel-header h1 { font-size: 24px; }
+}

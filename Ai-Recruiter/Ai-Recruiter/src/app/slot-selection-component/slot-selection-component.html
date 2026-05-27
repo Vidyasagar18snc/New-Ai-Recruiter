@@ -1,0 +1,123 @@
+<!-- ─── SLOT SELECTION PAGE ─── -->
+<div class="page-wrap" *ngIf="!isInterviewScheduled">
+  <div class="card">
+
+    <div class="card__brand">
+      <span class="brand-dot"></span>
+      AI Recruiter
+    </div>
+
+    <div class="card__header">
+      <h1>Schedule Your Interview</h1>
+      <p>Select a time slot that works best for you</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="status-bar status-bar--loading">
+      <span class="spinner"></span>
+      <span>{{ availableSlots.length ? 'Confirming your slot…' : 'Fetching available slots…' }}</span>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="status-bar status-bar--error">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 4.5v4M8 10.5v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Slots -->
+    <div class="slot-grid" *ngIf="availableSlots.length > 0 && !loading">
+      <button
+        *ngFor="let slot of availableSlots"
+        class="slot-btn"
+        [class.slot-btn--selected]="selectedSlot === slot"
+        (click)="selectSlot(slot)"
+        type="button"
+      >
+        <span class="slot-btn__icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1.75" y="2.75" width="12.5" height="11.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M1.75 6h12.5M5 1.5v2.5M11 1.5v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="slot-btn__label">{{ slot }}</span>
+        <span class="slot-btn__check">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- No slots -->
+    <div class="empty-state" *ngIf="!loading && availableSlots.length === 0 && !errorMessage">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="5" width="26" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M3 12h26M10 3v4M22 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <p>No available slots at the moment</p>
+      <span>Please check back later or contact HR</span>
+    </div>
+
+    <!-- Confirm button -->
+    <button
+      class="confirm-btn"
+      [class.confirm-btn--ready]="selectedSlot && !loading"
+      [disabled]="!selectedSlot || loading"
+      (click)="confirmSlot()"
+      type="button"
+    >
+      <span *ngIf="!loading">Confirm Selected Slot</span>
+      <span *ngIf="loading" class="btn-loading">
+        <span class="spinner spinner--white"></span>
+        Confirming…
+      </span>
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ─── SUCCESS PAGE ─── -->
+<div class="page-wrap page-wrap--success" *ngIf="isInterviewScheduled">
+  <div class="success-card">
+
+    <div class="success-card__anim">
+      <div class="checkmark-ring"></div>
+      <svg class="checkmark-icon" viewBox="0 0 52 52" fill="none">
+        <path class="checkmark-path" d="M14 26l9 9 15-16" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1>Interview Scheduled!</h1>
+    <p class="success-sub">Your slot has been confirmed and reserved for you.</p>
+
+    <!-- Confirmed slot detail -->
+    <div class="confirmed-slot-box">
+      <div class="confirmed-slot-box__label">Your confirmed slot</div>
+      <div class="confirmed-slot-box__value">{{ confirmedSlot }}</div>
+    </div>
+
+    <div class="success-steps">
+      <div class="success-step">
+        <span class="success-step__num">1</span>
+        <span>A confirmation email with the meeting link has been sent to your registered address.</span>
+      </div>
+      <div class="success-step">
+        <span class="success-step__num">2</span>
+        <span>Please add the interview to your calendar and keep the link handy.</span>
+      </div>
+      <div class="success-step">
+        <span class="success-step__num">3</span>
+        <span>Our recruitment team will reach out if any changes arise.</span>
+      </div>
+    </div>
+
+    <button class="exit-btn" (click)="closePage()" type="button">
+      Exit Portal
+    </button>
+
+  </div>
+</div>

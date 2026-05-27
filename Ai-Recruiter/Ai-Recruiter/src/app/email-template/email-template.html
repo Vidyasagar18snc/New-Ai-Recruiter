@@ -1,0 +1,86 @@
+<div class="templates-page">
+
+  <!-- Template grid -->
+  <div class="templates-grid">
+    <div class="tpl-card" *ngFor="let t of templates" (click)="openPreview(t)">
+      <div class="tpl-icon" [style.background]="t.iconColor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="t.iconStroke" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+      </div>
+      <div class="tpl-title">{{ t.title }}</div>
+      <div class="tpl-desc">{{ t.description }}</div>
+      <div class="tpl-footer">
+        <span class="tpl-uses">Used {{ t.usageCount }} times</span>
+        <div class="tpl-actions">
+          <button (click)="openPreview(t); $event.stopPropagation()">Preview</button>
+          <button (click)="onUseTemplate(t); $event.stopPropagation()">Use</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create -->
+    <div class="tpl-card create-card" (click)="openCreateModal()">
+      <div>Create template</div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div *ngIf="previewTemplate" class="modal-overlay" (click)="closePreview()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <h2>{{ previewTemplate.title }}</h2>
+
+      <div>
+        <strong>Subject:</strong>
+        <div [innerText]="previewTemplate.subject"></div>
+      </div>
+
+      <div>
+        <strong>Body:</strong>
+        <!-- ✅ SAFE -->
+        <pre [innerText]="previewTemplate.body"></pre>
+      </div>
+
+      <!-- ✅ SAFE VARIABLES -->
+      <div ngNonBindable>
+        <code>{{candidate_name}}</code>
+        <code>{{job_role}}</code>
+        <code>{{hr_name}}</code>
+      </div>
+
+      <button (click)="closePreview()">Close</button>
+      <button (click)="onUseTemplate(previewTemplate!)">Use</button>
+
+    </div>
+  </div>
+
+  <!-- Create Modal -->
+  <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <h2>Create Template</h2>
+
+      <input [(ngModel)]="newTemplate.title" placeholder="Template name" />
+
+      <input [(ngModel)]="newTemplate.description" placeholder="Description" />
+
+      <!-- ✅ FINAL FIX (NO {{}} at all) -->
+      <input [(ngModel)]="newTemplate.subject"
+             placeholder="e.g. job_role role (use variables like {{job_role}} in body)" />
+
+      <!-- ✅ FINAL FIX -->
+      <textarea [(ngModel)]="newTemplate.body"
+                placeholder="Use variables like candidate_name, job_role, hr_name">
+      </textarea>
+
+      <button (click)="saveTemplate()">Save</button>
+      <button (click)="closeCreateModal()">Cancel</button>
+
+    </div>
+  </div>
+
+</div>

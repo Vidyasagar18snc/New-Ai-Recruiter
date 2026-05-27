@@ -1,0 +1,87 @@
+<div class="compose-wrap">
+
+  <!-- AI bar -->
+  <div class="ai-bar">
+    <div class="ai-icon">AI</div>
+    <span class="ai-text">
+      Generate professional email content based on candidate profile and job role
+    </span>
+    <button type="button" class="ai-generate-btn" (click)="generateWithAI()">Generate ↗</button>
+  </div>
+
+  <!-- Success -->
+  <div class="success-toast" *ngIf="sent">
+    ✔ Email sent successfully!
+  </div>
+
+  <div class="form-grid-2">
+    <div class="form-group">
+      <label>To (candidate)</label>
+      <input [(ngModel)]="to" type="text" />
+    </div>
+
+    <div class="form-group">
+      <label>Email type</label>
+      <select [(ngModel)]="emailType">
+        <option *ngFor="let t of emailTypes">{{ t }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-grid-2">
+    <div class="form-group">
+      <label>Job role</label>
+      <select [(ngModel)]="job_role">
+        <option *ngFor="let r of jobRoles">{{ r }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Schedule send</label>
+      <input [(ngModel)]="scheduled" type="datetime-local" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Subject</label>
+    <input [(ngModel)]="subject" type="text" />
+  </div>
+
+  <div class="form-group">
+    <label>Message</label>
+
+    <div class="toolbar">
+      <button type="button" (click)="applyFormat('bold')">Bold</button>
+      <button type="button" (click)="applyFormat('italic')">Italic</button>
+
+      <!-- ✅ ESCAPED VARIABLES (IMPORTANT) -->
+      <span class="variable-hint">
+        Variables:
+        <code>&#123;&#123;candidate_name&#125;&#125;</code>
+        <code>&#123;&#123;job_role&#125;&#125;</code>
+        <code>&#123;&#123;date&#125;&#125;</code>
+      </span>
+    </div>
+
+    <!-- ✅ SAFE TEXTAREA -->
+    <textarea
+      id="bodyTextarea"
+      [(ngModel)]="body"
+      rows="10">
+    </textarea>
+  </div>
+
+  <!-- ✅ OPTIONAL PREVIEW (SAFE WAY) -->
+  <div class="preview">
+    <h4>Preview:</h4>
+    <pre>{{ body }}</pre> <!-- SAFE -->
+  </div>
+
+  <div class="action-row">
+    <button (click)="sendEmail()" [disabled]="sending || !to || !subject || !body">
+      <span *ngIf="!sending">Send</span>
+      <span *ngIf="sending">Sending...</span>
+    </button>
+  </div>
+
+</div>

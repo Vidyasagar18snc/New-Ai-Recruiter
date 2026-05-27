@@ -1,0 +1,16 @@
+<!-- HIDE SIDEBAR ON LOGIN PAGES -->
+
+<app-sidebarcomponent
+  *ngIf="showSidebar">
+</app-sidebarcomponent>
+
+<!-- MAIN CONTENT -->
+
+<div
+  class="main-content"
+
+  [class.full-width]="!showSidebar">
+
+  <router-outlet></router-outlet>
+
+</div>
